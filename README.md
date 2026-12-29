@@ -1,55 +1,131 @@
-Cynbit — Interactive Project Scoping & Architecture Engine
+# Cynbit — Interactive Project Scoping & Architecture Engine
+
 An independent full-stack prototype developed for Cynbit's Phase 2 Full Stack Developer Intern technical assessment.
-Live deployment
-Deliverable	Link
-Working prototype	Live dashboard
-Backend API	Render service
-Backend health check	Health endpoint
-Source code	GitHub repository
-Technical report	PDF on Google Drive
-The free backend may take additional time to respond after inactivity. This is a standalone assessment demonstration, not an official Cynbit quotation or production service.
 
-<img width="1355" height="594" alt="1" src="https://github.com/user-attachments/assets/54df886b-e564-4b17-b509-bfcfa82bb6e2" />
+## Live Deployment
 
+| Deliverable | Link |
+| --- | --- |
+| Working Prototype | [Live Dashboard](https://cynbit-scoping-engine.vercel.app/) |
+| Backend API | [Render Service](https://cynbit-scoping-engine.onrender.com) |
+| API Health Check | [Health Endpoint](https://cynbit-scoping-engine.onrender.com/api/health) |
+| GitHub Repository | [Source Code](https://github.com/sachinu7705/cynbit-scoping-engine) |
+| Technical Report | [View PDF Report](https://drive.google.com/file/d/1RYuLdmpUMSxOlgWUs-JAHmPZceVkOd6X/view?usp=sharing) |
 
-Problem statement
-A prospective client may understand their business goals but need help translating them into technical requirements, project cost, delivery timelines and an appropriate system architecture. A general inquiry form alone does not offer that structured guidance.
+> The free backend may take additional time to respond after inactivity. This is an independent assessment prototype, not an official Cynbit production service.
 
-This prototype proposes an interactive pre-consultation experience that turns project requirements into an estimated scope and architecture blueprint. It aims to reduce uncertainty before an engineering review; actual conversion improvements have not been measured.
-Features
-- Three project tracks: AI Agentic Workflows, Full-Stack SaaS and Zero-Trust Cloud.
-- Configurable scale (MVP, growth or enterprise) and compliance requirements.
-- Rule-based budget estimates in INR and USD, delivery timelines and recommended technology stack.
-- Automatically generated system architecture with animated data flow.
-- Fixed, automatically fitted architecture canvas.
-- Shareable project configuration and JSON blueprint export.
-- Downloadable technical PDF brief.
-- Demo engineering-review inquiry submission.
-- Server-side input validation, request limits, CORS configuration and security headers.
-Technology stack
-Layer	Technologies	Purpose
-Frontend	React, Vite, CSS	Interactive dashboard and optimized client build
-Visualization	React Flow	Architecture nodes and connections
-Export	jsPDF	On-demand PDF generation
-Backend	Python, Flask, Flask-CORS, Flask-Limiter	REST API, validation and estimation
-Persistence	SQLite	Demo inquiry storage
-Testing	pytest, ESLint	API regression checks and frontend linting
-Hosting	Vercel, Render, Gunicorn	Frontend and backend deployment
-Architecture
+<p align="center">
+  <img width="1355" height="594" alt="Cynbit Scoping Engine Dashboard" src="https://github.com/user-attachments/assets/54df886b-e564-4b17-b509-bfcfa82bb6e2" />
+</p>
+
+## Problem Statement
+
+Potential clients visiting Cynbit's website may understand their business objectives but struggle to determine the technical architecture, development requirements, estimated budget, suitable technology stack and delivery timeline for their project.
+
+A traditional inquiry form does not provide immediate technical guidance, which can result in uncertainty before the initial engineering consultation.
+
+## Proposed Solution
+
+The Interactive Project Scoping & Architecture Engine provides a structured pre-consultation experience that transforms business requirements into an interactive technical blueprint.
+
+The solution aims to:
+
+- Improve the client discovery experience.
+- Reduce uncertainty regarding project requirements.
+- Provide indicative budget and timeline estimates.
+- Generate useful architecture recommendations.
+- Improve the quality of early engineering discussions.
+- Enable structured technical documentation.
+
+Actual conversion improvements have not yet been measured.
+
+## Key Features
+
+### Project Scoping
+
+- AI Agentic Workflows
+- Full-Stack SaaS
+- Zero-Trust Cloud
+- MVP, Growth and Enterprise project scales
+- Configurable compliance requirements
+- Dynamic architecture generation
+
+### Interactive Architecture Blueprint
+
+- Automatically generated architecture nodes
+- Dynamic system connections
+- Continuous animated data-flow simulation
+- Automatically fitted architecture canvas
+- Architecture status indicator
+- Shareable project configurations
+
+### Project Estimation Engine
+
+- Dynamic budget calculation
+- INR and USD estimates
+- Estimated development timeline
+- Sprint recommendations
+- Recommended technology stack
+- Configuration-based calculations
+
+### Export and Engineering Review
+
+- Professional technical PDF brief
+- Architecture JSON export
+- Shareable blueprint URL
+- Demo engineering-review inquiry submission
+
+### Security and Validation
+
+- Server-side input validation
+- API rate limiting
+- CORS configuration
+- HTTP security headers
+- Malformed JSON handling
+- Payload size restrictions
+- Parameterized database operations
+- Structured error responses
+
+## Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, JavaScript, Vite |
+| Styling | CSS |
+| Architecture Visualization | React Flow |
+| PDF Generation | jsPDF |
+| Backend | Python, Flask |
+| Database | SQLite |
+| API Security | Flask-CORS, Flask-Limiter |
+| Production Server | Gunicorn |
+| Backend Testing | pytest |
+| Frontend Quality | ESLint |
+| Version Control | Git and GitHub |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+
+## System Architecture
+
 ```mermaid
 flowchart LR
-    A[React dashboard] -->|HTTPS and JSON| B[Flask REST API]
-    B --> C[Input validation]
-    C --> D[Estimation engine]
-    C --> E[Architecture generator]
-    C --> F[Demo inquiry storage]
-    F --> G[(SQLite)]
+    A[React Dashboard] -->|HTTPS REST API| B[Flask Backend]
+    B --> C[Input Validation]
+    C --> D[Estimation Engine]
+    C --> E[Architecture Generator]
+    C --> F[Demo Inquiry Management]
+    F --> G[(SQLite Database)]
     D --> A
     E --> A
-    A --> H[PDF and JSON exports]
+    A --> H[PDF Export]
+    A --> I[JSON Export]
+    A --> J[Share Blueprint]
 ```
-The displayed client-system blueprint is a recommendation generated from the user's configuration, not a set of running infrastructure services. The animated links illustrate proposed data flow rather than live traffic.
-Repository layout
+
+The architecture displayed in the dashboard represents recommended project infrastructure based on the selected configuration. The animated data flow is a simulation, not actual production network traffic.
+
+## Project Structure
+
+```text
 cynbit-scoping-engine/
 ├── backend/
 │   ├── app.py
@@ -58,87 +134,299 @@ cynbit-scoping-engine/
 │   ├── estimator.py
 │   ├── requirements.txt
 │   └── tests/
+│       └── test_api.py
 ├── frontend/
+│   ├── public/
 │   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── package.json
+│   ├── package-lock.json
 │   └── vite.config.js
 ├── docs/
+├── .gitignore
 └── README.md
-Run locally
-Requirements: Git, Python 3, a compatible Node.js version and npm.
+```
 
-Clone the repository:
+## Local Installation
+
+### Prerequisites
+
+- Git
+- Python 3
+- Node.js compatible with the project's Vite version
+- npm
+
+### Clone Repository
+
+```bash
 git clone https://github.com/sachinu7705/cynbit-scoping-engine.git
+
 cd cynbit-scoping-engine
-Start the backend in terminal 1:
+```
+
+### Backend Setup
+
+Open Terminal 1:
+
+```bash
 cd backend
+
 python3 -m venv venv
+
 source venv/bin/activate
+
 pip install -r requirements.txt
+
 flask --app app run --host 127.0.0.1 --port 5050
-Start the frontend in terminal 2, from the repository root:
-cd frontend
+```
+
+Backend URL:
+
+http://127.0.0.1:5050
+
+Health Check:
+
+http://127.0.0.1:5050/api/health
+
+### Frontend Setup
+
+Open Terminal 2:
+
+```bash
+cd cynbit-scoping-engine/frontend
+
 npm ci
+
 printf 'VITE_API_URL=http://127.0.0.1:5050\n' > .env.local
+
 npm run dev
-Open http://localhost:5173. If you have an existing local environment configuration, update its API URL instead of overwriting it.
-API usage
-Method	Endpoint	Description
-GET	/api/health	Service health
-POST	/api/estimate	Project estimate and architecture
-POST	/api/leads	Demo engineering-review inquiry
-Example estimation request:
+```
+
+If an existing `.env.local` file contains other settings, update the API URL without overwriting those settings.
+
+Frontend URL:
+
+http://localhost:5173
+
+## API Documentation
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/health` | Backend service health |
+| POST | `/api/estimate` | Generate project estimates and architecture |
+| POST | `/api/leads` | Submit demo engineering-review inquiry |
+
+### Example API Request
+
+```bash
 curl -X POST http://127.0.0.1:5050/api/estimate \
-  -H "Content-Type: application/json" \
-  -d '{"track":"ai_agent","scale":"enterprise","compliance":["RBAC & Audit Logs","SOC 2 Readiness"]}'
-The demonstrated configuration returned an indicative budget of INR 565,000–847,500 and a 7–9 week timeline. Results vary with configuration and are not binding quotations.
-Testing and quality checks
-Backend:
+-H "Content-Type: application/json" \
+-d '{
+    "track": "ai_agent",
+    "scale": "enterprise",
+    "compliance": [
+        "RBAC & Audit Logs",
+        "SOC 2 Readiness"
+    ]
+}'
+```
+
+### Example Estimation Result
+
+| Parameter | Result |
+| --- | --- |
+| Project Track | AI Automation & Agentic Workflows |
+| Project Scale | Enterprise |
+| Estimated Budget | INR 565,000 – 847,500 |
+| Estimated Timeline | 7–9 Weeks |
+| Development Sprints | 4–5 Sprints |
+
+The calculations are illustrative and do not represent official Cynbit pricing.
+
+## Testing and Quality Assurance
+
+### Backend Automated Testing
+
+```bash
 cd backend
+
 source venv/bin/activate
+
 python -m pytest tests -v
-Frontend (from the repository root):
+```
+
+The automated test suite covers:
+
+- Health endpoint
+- All project tracks
+- All project scales
+- Budget calculation
+- Architecture connections
+- Invalid inputs
+- Missing fields
+- Malformed JSON
+- Duplicate compliance selections
+- Demo inquiry submission
+- Email validation
+- Security headers
+- CORS validation
+- Large payload handling
+- Unknown endpoints
+- Incorrect HTTP methods
+
+### Frontend Testing
+
+```bash
 cd frontend
-npm ci
+
 npm run lint
+
 npm run build
+
 npm audit
-Recorded local verification results:
-Check	Result
-Backend automated tests	24 passed in 0.31 seconds
-Frontend lint	No errors
-Production build	Successful
-npm audit	No reported vulnerabilities at time of testing
-Main minified JS bundle	886.72 KB reduced to 488.99 KB (~44.85%)
-Hosted backend health	HTTP 200 in deployment logs
-Hosted CORS preflight	HTTP 200; Vercel origin allowed
-The PDF library is loaded on demand to reduce the initial JavaScript bundle. A non-blocking dependency directive warning remained in the production build. The full hosted user flow should be verified after deployment and CORS changes.
-Deployment configuration
-Backend — Render
-- Runtime: Python
-- Root directory: backend
-- Build command: pip install -r requirements.txt
-- Start command: gunicorn --bind 0.0.0.0:$PORT app:app
-- Health check path: /api/health
-- Environment variable: ALLOWED_ORIGINS=https://cynbit-scoping-engine.vercel.app,http://localhost:5173,http://127.0.0.1:5173
-Frontend — Vercel
-- Framework preset: Vite
-- Root directory: frontend
-- Build command: npm run build
-- Output directory: dist
-- Environment variable: VITE_API_URL=https://cynbit-scoping-engine.onrender.com
-Redeploy affected services after updating environment variables. Never commit secrets or real inquiry data.
-Limitations and future work
-- Pricing and timelines are illustrative rules-based estimates; USD conversion uses a fixed demo rate.
-- The architecture animation is a simulation, not telemetry.
-- The free Render filesystem is ephemeral; SQLite demo records are not guaranteed to persist across redeployments.
-- Production use would require durable storage, privacy controls, monitored availability, and an authorized CRM integration.
-- A future controlled pilot could measure inquiry completion and qualification rates against the existing contact workflow.
-Technical report
-View the final technical assessment report (PDF)
+```
 
-The report documents the problem, implementation, architecture, testing results and limitations.
-Author
-Sachin — GitHub: sachinu7705
+## Test Results
 
-Phase 2 • Full Stack Developer Intern • 30 December 2026
+| Test | Recorded Result |
+| --- | --- |
+| Backend Automated Tests | 24/24 Passed |
+| Backend Test Execution | 0.31 Seconds |
+| Frontend ESLint | 0 Errors |
+| Production Build | Successful |
+| Latest Build Time | 896 ms |
+| npm Dependency Audit | 0 Reported Vulnerabilities |
+| Backend Health Check | HTTP 200 |
+| CORS Preflight Validation | HTTP 200 |
+
+A non-blocking dependency directive warning remained in the production build. Full hosted functionality should be verified after deployment and environment changes.
+
+## Performance Optimization
+
+The PDF generation library was moved into a separate dynamically loaded JavaScript chunk to reduce the main application bundle.
+
+| Metric | Before Optimization | After Optimization |
+| --- | --- | --- |
+| Main JavaScript Bundle | 886.72 KB | 488.99 KB |
+| Bundle Reduction | — | 44.85% |
+
+This represents a measured reduction in the main bundle size, rather than a measured improvement in page loading time.
+
+## Deployment
+
+### Backend — Render
+
+| Configuration | Value |
+| --- | --- |
+| Runtime | Python |
+| Root Directory | backend |
+| Build Command | pip install -r requirements.txt |
+| Start Command | gunicorn --bind 0.0.0.0:$PORT app:app |
+| Health Check | /api/health |
+
+Environment variable:
+
+```env
+ALLOWED_ORIGINS=https://cynbit-scoping-engine.vercel.app,http://localhost:5173,http://127.0.0.1:5173
+```
+
+Backend URL:
+
+https://cynbit-scoping-engine.onrender.com
+
+### Frontend — Vercel
+
+| Configuration | Value |
+| --- | --- |
+| Framework | Vite |
+| Root Directory | frontend |
+| Build Command | npm run build |
+| Output Directory | dist |
+
+Environment variable:
+
+```env
+VITE_API_URL=https://cynbit-scoping-engine.onrender.com
+```
+
+Live Application:
+
+https://cynbit-scoping-engine.vercel.app/
+
+## Business Value
+
+The proposed improvement aims to provide:
+
+- Better client engagement.
+- More structured project inquiries.
+- Improved understanding of technical requirements.
+- Greater transparency around indicative project costs.
+- Easier preparation for engineering consultations.
+- Reduced repetitive initial discovery discussions.
+
+These are expected benefits that would need to be validated through real-world usage.
+
+## Current Limitations
+
+- Budget and timeline estimates are illustrative.
+- USD conversion uses a fixed demonstration exchange rate.
+- Architecture animations represent simulated data flow.
+- Free Render hosting may introduce cold-start delays.
+- SQLite data may not persist across hosted redeployments.
+- Production authentication and CRM integration are outside the current prototype scope.
+
+## Future Improvements
+
+- PostgreSQL database integration.
+- Production authentication and authorization.
+- CRM integration.
+- Persistent project workspaces.
+- Advanced estimation algorithms.
+- Administrative dashboard.
+- Real-time collaboration.
+- Authorized analytics and conversion measurement.
+- Continuous integration and automated deployment testing.
+
+## Technical Assessment Report
+
+The complete technical report includes:
+
+- Problem statement
+- Proposed improvement
+- Technology stack selection
+- System architecture
+- Implementation details
+- API design
+- Security and validation
+- Testing results
+- Performance optimization
+- Deployment configuration
+- Limitations and future improvements
+
+[View Final Technical Assessment Report — PDF](https://drive.google.com/file/d/1RYuLdmpUMSxOlgWUs-JAHmPZceVkOd6X/view?usp=sharing)
+
+## Developer
+
+**Sachin**
+
+B.Tech — Electronics and Computer Engineering
+
+Guru Nanak Dev University, Amritsar
+
+GitHub: https://github.com/sachinu7705
+
+## Assessment Information
+
+- Company: Cynbit Technologies
+- Applied Role: Full Stack Developer Intern
+- Assessment: Phase 2 — Technical Role Assessment
+- Project: Interactive Project Scoping & Architecture Engine
+- Submission Deadline: December 31, 2026
+
+---
+
+Developed as an independent technical assessment prototype for Cynbit Technologies.
