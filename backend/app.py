@@ -47,6 +47,7 @@ def security_headers(response):
 
 
 @app.get("/api/health")
+@limiter.exempt
 def health():
     return jsonify({
         "status": "ok",
