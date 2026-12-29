@@ -1,0 +1,1023 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #171b2c;
+  background: #f7f6fb;
+  font-synthesis: none;
+
+  --purple: #6538bb;
+  --purple-light: #ede7fb;
+  --border: #dfdfe6;
+  --muted: #666878;
+}
+
+html, body, #root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #d8d8e0;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1a1d2c;
+  transition: background .15s, border-color .15s;
+}
+
+button:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #8055d9;
+  outline-offset: 3px;
+}
+
+/* Main dashboard */
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+
+  background:
+    radial-gradient(circle at 75% 80%, #ece7f8, transparent 55%),
+    linear-gradient(125deg, #fff, #f4f3fa);
+}
+
+/* Header */
+
+.topbar {
+  background: #fff;
+  border: 1px solid #dcdce4;
+  border-radius: 15px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 8px 16px #29243c12;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand > svg {
+  color: #6538bb;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  filter: drop-shadow(2px 3px 2px #6538bb24);
+}
+
+.brand h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 27px;
+  letter-spacing: -.7px;
+  line-height: 1.1;
+}
+
+.brand p {
+  margin: 4px 0 6px;
+  font-size: 10px;
+  color: #606372;
+}
+
+.brand small {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #f1f0f3;
+  color: #676779;
+  font-size: 10px;
+}
+
+.track-tabs {
+  display: flex;
+  align-items: center;
+  background: #f0eff3;
+  border-radius: 30px;
+  padding: 4px;
+  gap: 3px;
+}
+
+.track-tabs button {
+  border: 0;
+  background: transparent;
+  border-radius: 30px;
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 9px 11px;
+}
+
+.track-tabs button.active {
+  background: linear-gradient(135deg, #4c238e, #7e49d5);
+  color: white;
+  box-shadow: 0 3px 6px #5b2eaa25;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.header-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.header-actions button:first-of-type {
+  background: #111827;
+  color: white;
+  border: 1px solid #111827;
+}
+
+.sandbox {
+  background: #fff;
+  color: #343644;
+  border: 1px solid #d8d8e0;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 9px;
+}
+
+/* Three-column layout */
+
+.dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 21fr)
+    minmax(0, 57fr)
+    minmax(245px, 22fr);
+  gap: 18px;
+  min-height: 0;
+}
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid #dcdce4;
+  border-radius: 13px;
+  box-shadow: 0 8px 18px #28243a0d;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  min-height: 48px;
+  border-bottom: 1px solid #e4e3e8;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.panel-header > span {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.wizard-body,
+.estimator-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  min-height: 0;
+}
+
+/* Left project scoping wizard */
+
+.wizard-step {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  padding: 15px 11px;
+  border: 1px solid #dcdae2;
+  border-radius: 10px;
+  background: #f8f8fa;
+}
+
+.wizard-step strong {
+  font-size: 13px;
+  color: #161b2c;
+}
+
+.wizard-step p {
+  color: #646779;
+  margin: 6px 0 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.wizard-step > svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #16a57c;
+}
+
+.wizard-step.completed {
+  background: linear-gradient(125deg, #f0fcf8, #eaf9f3);
+  border-color: #c3e9dc;
+}
+
+.wizard-step small {
+  display: none;
+}
+
+.wizard-step.selected {
+  background: #f1edfc;
+  border: 2px solid #7951d1;
+  box-shadow: 0 3px 8px #5831b420;
+}
+
+.step-circle {
+  display: block;
+  border: 2px solid #9d9aaa;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.selected .step-circle {
+  border-color: #7650c9;
+  background: #7650c9;
+  box-shadow: 0 0 0 4px #7951d122;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.options button {
+  text-align: left;
+  font-size: 11px;
+  padding: 7px 9px;
+}
+
+.options button.active {
+  color: #6332be;
+  border-color: #8b66d5;
+  background: #f0e9fd;
+  font-weight: 600;
+}
+
+.options label {
+  font-size: 11px;
+  color: #55586a;
+}
+
+input[type="checkbox"] {
+  accent-color: #7148c8;
+}
+
+.active-config {
+  margin-top: auto;
+  background: #f7f7fa;
+  border: 1px solid #dedde5;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.active-config p {
+  color: #656779;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+
+/* Center architecture canvas */
+
+.canvas-panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.canvas-header {
+  border: none;
+  padding: 8px 4px 14px;
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+}
+
+.toolbar button {
+  background: #fff;
+  color: #252438;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 4px #30204a0b;
+}
+
+.flow-area {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+
+  background:
+    repeating-linear-gradient(
+      30deg,
+      transparent 0,
+      transparent 44px,
+      #a9a1c31b 45px,
+      transparent 46px
+    ),
+    repeating-linear-gradient(
+      -30deg,
+      transparent 0,
+      transparent 44px,
+      #a9a1c31b 45px,
+      transparent 46px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #ffffffc9,
+      #eeebf785
+    );
+}
+
+/* Isometric architecture nodes */
+
+.architecture-node {
+  position: relative;
+  width: 175px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  background: transparent;
+  border: none;
+}
+
+.iso-platform {
+  position: relative;
+  width: 140px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iso-platform::before {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 81px;
+  left: 14px;
+  bottom: 2px;
+  transform: rotate(-30deg) skewX(28deg);
+  background: linear-gradient(140deg, #fff, #e6ddfa);
+  border: 1px solid #c5bbdf;
+  border-radius: 14px;
+  box-shadow:
+    -4px 7px 0 #d0c6e6,
+    -7px 13px 13px #67558a35;
+}
+
+.iso-device {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 75px;
+  height: 75px;
+  border: 1px solid #ac9ada;
+  border-radius: 18px;
+  color: #7048bd;
+  transform: translateY(-14px) rotate(-8deg);
+  background: linear-gradient(140deg, #fbf9ff, #d6c8fb);
+  box-shadow:
+    -5px 6px 0 #b6a4da,
+    -8px 11px 15px #58417d25;
+}
+
+.iso-device > svg {
+  filter: drop-shadow(2px 3px 1px #7c5dc63a);
+}
+
+.node-client .iso-device {
+  background: linear-gradient(135deg, #e3f3ff, #d5c5fb);
+  color: #6050a9;
+}
+
+.node-auth .iso-device {
+  background: linear-gradient(135deg, #cfddff, #bba3f4);
+  color: #6436bc;
+}
+
+.node-core .iso-device {
+  background: linear-gradient(140deg, #c4e7fc, #d7b5fa);
+  color: #7138c3;
+}
+
+.node-db .iso-device {
+  color: #6439b2;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #fff, #dcd4f5);
+}
+
+.node-caption {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 9px 5px;
+  border: 1px solid #e0dce8;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 8px #3d315f15;
+  text-align: center;
+}
+
+.node-caption h4 {
+  color: #181b2c;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.node-caption p {
+  color: #66677a;
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.node-status {
+  display: none;
+}
+
+.react-flow__handle {
+  background: #8659d8 !important;
+  border: 2px solid #dfd1ff !important;
+  height: 9px !important;
+  width: 9px !important;
+  top: 44% !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 3px #8055d95c);
+}
+
+.react-flow__attribution {
+  background: #ffffffb0 !important;
+  color: #77718b !important;
+}
+
+.simulation-label {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #ffffffda;
+  border: 1px solid #ded7ed;
+  font-size: 10px;
+  color: #7850c6;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #19ad83;
+}
+
+/* Right estimation engine */
+
+.estimation-card {
+  border: 1px solid #e1dfe7;
+  border-radius: 11px;
+  background: #faf9fc;
+  padding: 14px;
+}
+
+.estimation-card label {
+  font-weight: 650;
+  color: #333547;
+  font-size: 11px;
+}
+
+.estimation-card h2 {
+  margin: 9px 0 5px;
+  font-size: 18px;
+}
+
+.estimation-card p {
+  margin: 4px 0 9px;
+  font-size: 12px;
+  color: #66697a;
+}
+
+.estimation-card small {
+  font-size: 10px;
+  color: #707183;
+  line-height: 1.4;
+}
+
+.estimation-card:first-child {
+  background:
+    radial-gradient(circle at 90% 95%, #a96bea8c, transparent 52%),
+    linear-gradient(125deg, #40187d, #8d4bd5);
+
+  border: 1px solid #7854b4;
+  color: white;
+  box-shadow: 0 5px 11px #6842ae30;
+}
+
+.estimation-card:first-child label,
+.estimation-card:first-child p,
+.estimation-card:first-child small {
+  color: #eee5fc;
+}
+
+.estimation-card:first-child h2 {
+  color: white;
+}
+
+.cyan, .blue {
+  color: #6638b9;
+}
+
+.timeline-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.timeline-flow span {
+  padding: 4px 12px;
+  font-size: 10px;
+  color: white;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #6442ce, #a36ce4);
+}
+
+.timeline-flow span:nth-child(2) {
+  align-self: center;
+}
+
+.timeline-flow span:nth-child(3) {
+  align-self: flex-end;
+}
+
+.timeline-bar {
+  height: 6px;
+  border-radius: 8px;
+  background: #e4deee;
+  margin: 12px 0;
+}
+
+.timeline-bar span {
+  width: 83%;
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #6640c5, #b378e9);
+  border-radius: 8px;
+}
+
+.estimation-card:nth-child(3) {
+  background: transparent;
+  border: none;
+  padding: 5px 0;
+}
+
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.stack-list span {
+  background: #eee8fa;
+  color: #3d315a;
+  padding: 6px 9px;
+  font-size: 11px;
+  border-radius: 18px;
+}
+
+.estimator-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  border-top: 1px solid #e6e4eb;
+  padding-top: 12px;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 12px 8px;
+  background: #131b2b;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #6538bb;
+  color: white;
+}
+
+.secondary-button {
+  width: 100%;
+  font-size: 12px;
+  background: white;
+  padding: 11px 6px;
+  border: 1px solid #d7d7df;
+}
+
+/* Dialogs */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #17112770;
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal {
+  position: relative;
+  background: white;
+  border: 1px solid #dedce6;
+  border-radius: 15px;
+  width: min(450px, 100%);
+  padding: 25px;
+  box-shadow: 0 20px 60px #1f163e25;
+}
+
+.modal h2 {
+  color: #6538bb;
+  padding-right: 25px;
+}
+
+.modal p {
+  font-size: 13px;
+  color: #666779;
+  overflow-wrap: anywhere;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal input {
+  width: 100%;
+  padding: 12px;
+  background: #faf9fc;
+  color: #292337;
+  border: 1px solid #d8d2e3;
+  border-radius: 7px;
+}
+
+.close-button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+
+.share-input {
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.share-copy {
+  margin-top: 7px;
+}
+
+.loading {
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: #716783;
+}
+
+.error {
+  color: #c83248;
+  font-size: 11px;
+}
+
+/* Single-screen desktop layout */
+
+@media (min-width: 851px) and (min-height: 540px) {
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .dashboard {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 14px 18px;
+    gap: 16px;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .dashboard-grid {
+    min-height: 0;
+  }
+
+  .wizard-body,
+  .estimator-body {
+    padding: 11px;
+    gap: 9px;
+    overflow: hidden;
+  }
+
+  .wizard-step {
+    padding: 10px 9px;
+  }
+
+  .wizard-step p {
+    margin: 4px 0 0;
+    font-size: 11px;
+  }
+
+  .estimation-card {
+    padding: 10px 11px;
+  }
+
+  .estimation-card h2 {
+    font-size: 16px;
+    margin: 6px 0 4px;
+  }
+
+  .estimation-card p {
+    margin-bottom: 5px;
+  }
+
+  .timeline-flow {
+    margin: 6px 0;
+    gap: 4px;
+  }
+
+  .stack-list {
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .stack-list span {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    padding: 9px 6px;
+    font-size: 11px;
+  }
+
+  .estimator-actions {
+    padding-top: 8px;
+    gap: 6px;
+  }
+
+  .active-config {
+    padding: 9px;
+  }
+
+  .options button {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 1250px) {
+  .sandbox {
+    display: none;
+  }
+
+  .brand p {
+    max-width: 230px;
+  }
+
+  .track-tabs button {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .track-tabs {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .dashboard {
+    padding: 12px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .flow-area {
+    flex: auto;
+    height: 440px;
+  }
+
+  .wizard-body,
+  .estimator-body {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 1000px) {
+  .track-tabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+}
+
+.blueprint-status-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #e0d9ed;
+  background: #f2eefb;
+  color: #7951c4;
+  cursor: default;
+}
+
+.blueprint-status-card.ready {
+  background: #edf9f3;
+  border-color: #bce5d2;
+  color: #15966f;
+}
+
+.blueprint-status-card strong {
+  font-size: 13px;
+}
+
+.blueprint-status-card p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.blueprint-status-card svg {
+  flex-shrink: 0;
+}
+
+.estimator-footer {
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 12px;
+  background: #ffffff;
+  border-top: 1px solid #e1dfe7;
+}
+
+@media (min-width: 851px) and (max-height: 760px) {
+
+  .estimator .panel-header {
+    min-height: 38px;
+    padding: 9px 12px;
+  }
+
+  .estimator .estimator-body {
+    padding: 9px;
+    gap: 7px;
+    min-height: 0;
+  }
+
+  .estimator .estimation-card {
+    padding: 8px 10px;
+    flex-shrink: 0;
+  }
+
+  .estimator .estimation-card h2 {
+    font-size: 15px;
+    margin: 5px 0 3px;
+  }
+
+  .estimator .estimation-card p {
+    font-size: 11px;
+    margin: 3px 0;
+  }
+
+  .estimator .timeline-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    margin: 7px 0;
+  }
+
+  .estimator .timeline-flow span {
+    font-size: 9px;
+    padding: 5px 3px;
+    text-align: center;
+  }
+
+  .estimator .estimation-card:nth-child(2) small {
+    display: none;
+  }
+
+  .estimator .stack-list {
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .estimator .stack-list span {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .estimator-footer {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .estimator-footer button {
+    font-size: 11px;
+    padding: 9px 5px;
+  }
+}
