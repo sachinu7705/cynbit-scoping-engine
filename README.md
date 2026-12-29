@@ -3,6 +3,8 @@
 An independent full-stack prototype developed for the
 Cynbit Full Stack Developer Internship technical assessment.
 
+<img width="1355" height="594" alt="1" src="https://github.com/user-attachments/assets/54df886b-e564-4b17-b509-bfcfa82bb6e2" />
+
 ## Overview
 
 The application helps prospective clients configure project
